@@ -295,7 +295,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
   border-bottom:1px solid rgba(0,229,160,.12);
   --bg:#04080b;--ink:#d4e2ec;--mute:#6c8699;--line:#162736;--acc:#00e5a0;--acc2:#00a3ff;
 }
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* Ambient radial cyber mesh glow orbs */
 .hero-orb{
@@ -1012,7 +1012,7 @@ body.lb-open{--acc:#00e5a0;--acc2:#00a3ff;--bg:#04080b}
 .soc a:hover::after{opacity:1}
 .soc .ar{width:22px;height:22px;flex:none;position:relative;z-index:1}
 .soc a:hover .ar{transform:translate(4px,-4px)}
-footer{background:#04080b;color:#526c80;padding:26px 0;font-size:.78rem;font-family:var(--mono);border-top:1px solid rgba(0,229,160,.08);letter-spacing:.04em}
+footer{background:transparent;color:#526c80;padding:26px 0;font-size:.78rem;font-family:var(--mono);border-top:1px solid rgba(0,229,160,.08);letter-spacing:.04em}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .foot-status{display:flex;align-items:center;gap:8px;color:rgba(0,229,160,.6);font-size:.72rem;letter-spacing:.06em}
 .foot-status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:blink-acc 2.2s ease-in-out infinite;flex:none}
@@ -1098,6 +1098,11 @@ html.cur-active,html.cur-active *{cursor:none!important}
 #cursor-ring.s-down .c-brk.tr{transform:translate(-3px,3px)}
 #cursor-ring.s-down .c-brk.bl{transform:translate(3px,-3px)}
 #cursor-ring.s-down .c-brk.br{transform:translate(-3px,-3px)}
+/* Lens of Krishna section: light-coloured cursor */
+#cursor-wrap.in-lens #cursor-dot{background:#f2fff9!important;box-shadow:0 0 8px #f2fff9,0 0 18px rgba(242,255,249,.55)!important}
+#cursor-wrap.in-lens .c-ring-out{stroke:#f2fff9!important;opacity:.75!important}
+#cursor-wrap.in-lens .c-ring-in{stroke:#bfe9d9!important;opacity:.45!important}
+#cursor-wrap.in-lens .c-brk{border-color:#f2fff9!important}
 
 /* ── REDUCED MOTION ── */
 @media(prefers-reduced-motion:reduce){
@@ -1492,11 +1497,11 @@ function go(){
 }
 size();addEventListener('resize',size);
 var hero=$('#home');
-hero.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-hero.addEventListener('pointerleave',function(){mx=my=-999});
-hero.addEventListener('pointerdown',function(e){
+document.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
+document.documentElement.addEventListener('pointerleave',function(){mx=my=-999});
+document.addEventListener('pointerdown',function(e){
   if(rm)return;
-  var r=cv.getBoundingClientRect(),cxp=e.clientX-r.left,cyp=e.clientY-r.top;
+  var cxp=e.clientX,cyp=e.clientY;
   R.push({x:cxp,y:cyp,r:8,a:.75});
   if(N.length>2){
     for(var k=0;k<3;k++){
@@ -1506,7 +1511,7 @@ hero.addEventListener('pointerdown',function(e){
   }
 });
 document.addEventListener('visibilitychange',go);
-if(io)new IntersectionObserver(function(es){hv=es[0].isIntersecting;go()}).observe(hero);else go();
+hv=true;go();
 
 /* ── SCROLL PROGRESS & PARALLAX ── */
 var hin=$('#hin'),tk=false;
@@ -1760,6 +1765,7 @@ if(!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
       if(cfx)cfx.classList.add('cur-on');
     }
     var t=e.target.closest?e.target.closest('#gal button,a,button,summary,[role=tab],.term,.flow'):null;
+    cw.classList.toggle('in-lens',!!e.target.closest('#photography'));
     var isView=!!(t&&t.closest('#gal'));
     var isLink=!!(t&&t.tagName==='A');
     var isTerm=!!(t&&(t.classList.contains('term')||t.classList.contains('flow'))&&!isLink&&t.tagName!=='BUTTON'&&t.getAttribute('role')!=='tab');
