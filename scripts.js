@@ -142,7 +142,12 @@ document.addEventListener('pointerdown',function(e){
 });
 document.addEventListener('visibilitychange',go);
 hv=true;go();
-if(io)new IntersectionObserver(function(es){document.documentElement.classList.toggle('lens-on',es[0].isIntersecting)}).observe($('#photography'));
+if(io)new IntersectionObserver(function(es){
+  const isIntersecting=es[0].isIntersecting;
+  document.documentElement.classList.toggle('lens-on',isIntersecting);
+  if(isIntersecting)document.querySelector('#cursor-wrap')?.classList.add('in-lens');
+  else document.querySelector('#cursor-wrap')?.classList.remove('in-lens');
+}).observe($('#photography'));
 
 /* ── SCROLL PROGRESS & PARALLAX ── */
 var hin=$('#hin'),tk=false;
@@ -327,4 +332,21 @@ socials.forEach(function(link){
   });
 });
 
+// ── CYBER TACTICAL CURSOR & TRAIL ──
+const html=document.documentElement;
+const cursorFx=document.getElementById('cursor-fx');
+const cursorWrap=document.getElementById('cursor-wrap');
+let curOn=false;
+function initCursor(){
+  if(!cursorFx||!cursorWrap)return;
+  curOn=true;
+  html.classList.add('cur-active');
+  cursorFx.classList.add('cur-on');
+  cursorWrap.classList.add('cur-on');
+  document.addEventListener('pointermove',function(e){
+    cursorWrap.style.left=e.clientX+'px';
+    cursorWrap.style.top=e.clientY+'px';
+  });
+}
+initCursor();
 })();

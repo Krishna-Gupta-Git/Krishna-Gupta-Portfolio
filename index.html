@@ -1119,6 +1119,32 @@ html.lens-on #net{opacity:0}
 .photo::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--acc) 7%,transparent),transparent);height:180px;animation:lens-scan 9s linear infinite}
 .photo .wrap{position:relative;z-index:1}
 @keyframes lens-scan{0%{transform:translateY(-200px)}100%{transform:translateY(calc(100% + 200px))}}
+
+/* Lens of Krishna: ambient cyber mesh glow orbs */
+.lens-orbs{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  .lens-orb{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;animation:lens-orb-drift 20s ease-in-out infinite alternate;
+  }
+  .lens-orb.o1{
+    width:min(60vw,700px);height:min(60vw,700px);
+    top:-20%;left:-12%;
+    background:radial-gradient(circle,rgba(0,163,255,.28),transparent 70%);
+    animation-duration:24s;
+  }
+  .lens-orb.o2{
+    width:min(50vw,560px);height:min(50vw,560px);
+    bottom:-25%;right:-10%;
+    background:radial-gradient(circle,rgba(0,229,160,.22),transparent 70%);
+    animation-duration:28s;
+    animation-delay:-14s;
+  }
+}
+@keyframes lens-orb-drift{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(32px,28px) scale(1.12)}
+}
+
 .photo .gal button{box-shadow:0 0 0 1px transparent}
 .photo .gal button:hover{box-shadow:0 0 0 1px var(--acc),0 26px 56px rgba(0,0,0,.28)}
 
@@ -1341,6 +1367,10 @@ footer > .wrap{position:relative;z-index:1}
 <section class="photo" id="photography">
 <div class="wrap">
 <div class="head rv"><div><span class="sec-tag">// 06. visual archive</span><h2>Lens of Krishna</h2></div><p>Away from the screen, I photograph light, animals and quiet moments. Filter by theme or select any frame to inspect it larger.</p></div>
+<div class="lens-orbs">
+  <div class="lens-orb o1" aria-hidden="true"></div>
+  <div class="lens-orb o2" aria-hidden="true"></div>
+</div>
 <div class="gal-bar rv">
 <div class="gal-filters" id="gal-filters" role="group" aria-label="Filter photographs by theme">
 <button type="button" data-filter="all" aria-pressed="true">All (12)</button>
